@@ -371,9 +371,13 @@
     {
       "date": "2026-12-05",
       "total": 194
+    },
+    {
+      "date": "2026-12-06",
+      "total": 194
     }
   ],
-  "lastRun": "2026-12-05T09:43:11.495Z",
-  "lastStatus": "ok:2+nv+cf+yt|ig_empty",
+  "lastRun": "2026-12-06T09:24:42.529Z",
+  "lastStatus": "ok:0+nv+cf+yt|ig_empty",
   "notes": "totals: 블로그 페이지 '전체(N)' 표시 이력 / lastStatus: ok:N | parse_failed | fetch_failed | seed. 2026-08-27 정리: 구버전 파서의 비정상 제목 8건 제거, 수집기를 Playwright 렌더링 방식(v2)으로 교체."
 }
