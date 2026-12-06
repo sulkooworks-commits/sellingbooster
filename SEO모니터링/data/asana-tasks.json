@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T18:44:46+09:00",
+  "generatedAt": "2026-12-06T18:26:40+09:00",
   "generatedBy": "github-actions/asana-sync",
   "source": {
     "workspace": "헥토데이터",
@@ -1361,7 +1361,7 @@
           "section": "기타",
           "due_on": "2026-12-09",
           "start_on": null,
-          "modified_at": "2026-11-25T05:00:19.266Z",
+          "modified_at": "2026-12-05T15:14:49.935Z",
           "created_at": "2026-11-25T05:00:11.085Z",
           "owner": "이슬기",
           "completed": false,
