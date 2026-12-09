@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T21:20:10+09:00",
+  "generatedAt": "2026-12-09T22:34:19+09:00",
   "generatedBy": "github-actions/asana-sync",
   "source": {
     "workspace": "헥토데이터",
@@ -1301,7 +1301,7 @@
           "section": "대기/요청",
           "due_on": "2026-12-08",
           "start_on": null,
-          "modified_at": "2026-12-08T09:00:12.904Z",
+          "modified_at": "2026-12-08T15:33:32.506Z",
           "created_at": "2026-11-25T01:19:21.732Z",
           "owner": "이슬기",
           "completed": false,
@@ -1321,7 +1321,7 @@
           "section": "기타",
           "due_on": "2026-12-09",
           "start_on": null,
-          "modified_at": "2026-12-05T15:14:49.935Z",
+          "modified_at": "2026-12-08T15:46:40.210Z",
           "created_at": "2026-11-25T05:00:11.085Z",
           "owner": "이슬기",
           "completed": false,
