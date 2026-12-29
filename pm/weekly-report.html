@@ -24,12 +24,14 @@ button{cursor:pointer}
 .band{display:flex;align-items:stretch;background:var(--band);border-bottom:1px solid var(--line)}
 .band h1{margin:0;padding:14px 20px;font-size:20px;font-weight:800;letter-spacing:-.01em;border-right:1px solid var(--line);white-space:nowrap}
 .band dl{display:flex;margin:0;flex:1;min-width:0}
-.band dl div{padding:8px 18px;border-right:1px solid var(--line);min-width:0}
+.band dl div{padding:8px 18px;border-right:1px solid var(--line);flex:none}
+.band dl div:last-child{flex:0 1 auto;min-width:0}
 .band dt{font-size:12px;color:var(--muted)}
 .band dd{margin:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .band dd a{color:inherit;text-decoration:underline;text-decoration-color:var(--mark-deep);text-decoration-thickness:2px;text-underline-offset:3px}
 .band .tool{margin-left:auto;display:flex;align-items:center;gap:8px;padding:0 14px}
-a.btn{display:inline-block;text-decoration:none;color:var(--ink);white-space:nowrap}
+a.btn{display:inline-block;text-decoration:none;color:var(--ink)}
+.band .tool .btn{white-space:nowrap;flex:none}
 a.btn[aria-disabled="true"]{opacity:.45;cursor:default}
 .band select{display:block;margin-top:1px;width:auto;border:1px solid var(--ink);border-radius:2px;background-color:var(--mark);font-weight:800;padding:3px 30px 3px 8px;max-width:100%;line-height:1.4}
 .band dl div.pick{padding-top:6px;padding-bottom:6px}
@@ -679,7 +681,11 @@ function selectPeriod(id) {
 $('periodSel').addEventListener('change', function () { selectPeriod(this.value); });
 function loadIndex() {
   return getJSON('index.json').then(function (j) {
-    (j.periods || []).forEach(function (p) { if (p && p.id) { remote[p.id] = 1; addPeriod(p); } });
+    var list = (j.periods || []).filter(function (p) { return p && p.id; });
+    if (!list.length) return;
+    list.forEach(function (p) { remote[p.id] = 1; });
+    periods = periods.filter(function (p) { return remote[p.id]; });   // 저장소에 올린 보고서가 있으면 내장 예시 기준은 목록에서 뺀다
+    list.forEach(addPeriod);
     drawHead();
     return selectPeriod(periods[0].id);            // 가장 최근 기간으로 시작
   }).catch(function () { /* 저장소 데이터가 아직 없으면 내장 기준만 사용 */ });
